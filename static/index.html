@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DINOv3 MPS Heatmap Stream</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <h1>DINOv3 Heatmap Stream</h1>
+          <p id="modelLine">Checking runtime...</p>
+        </div>
+        <div class="controls" aria-label="stream controls">
+          <button id="startButton" type="button">Start</button>
+          <button id="stopButton" type="button" disabled>Stop</button>
+          <button id="captureButton" type="button" disabled>Capture Frame</button>
+          <label>
+            Block
+            <select id="blockSelect">
+              <option value="final">Final</option>
+            </select>
+          </label>
+        </div>
+      </header>
+
+      <section class="stats-grid" aria-label="runtime stats">
+        <div class="stat">
+          <span>Device</span>
+          <strong id="deviceStat">-</strong>
+        </div>
+        <div class="stat">
+          <span>Latency</span>
+          <strong id="latencyStat">-</strong>
+        </div>
+        <div class="stat">
+          <span>FPS</span>
+          <strong id="fpsStat">-</strong>
+        </div>
+        <div class="stat">
+          <span>Dropped</span>
+          <strong id="droppedStat">0</strong>
+        </div>
+        <div class="stat">
+          <span>Reference</span>
+          <strong id="referenceStat">Click original</strong>
+        </div>
+        <div class="stat stat-wide">
+          <span>Status</span>
+          <strong id="statusStat">Idle</strong>
+        </div>
+      </section>
+
+      <section class="streams" aria-label="video streams">
+        <article class="stream-pane">
+          <div class="stream-head">
+            <h2>Original</h2>
+            <span id="sourceFrameStat">Frame -</span>
+          </div>
+          <canvas id="sourceCanvas" width="640" height="480"></canvas>
+        </article>
+        <article class="stream-pane">
+          <div class="stream-head">
+            <h2>DINOv3 Similarity Heatmap</h2>
+            <span id="heatmapFrameStat">Frame -</span>
+          </div>
+          <canvas id="heatmapCanvas" width="640" height="480"></canvas>
+        </article>
+      </section>
+
+      <video id="webcamVideo" playsinline muted></video>
+      <canvas id="captureCanvas" width="256" height="192"></canvas>
+    </main>
+
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>
